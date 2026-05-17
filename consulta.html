@@ -1,0 +1,195 @@
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>Orçamento pessoal</title>
+
+  <!-- Bootstrap -->
+  <link rel="stylesheet"
+    href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+
+  <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+
+  <!-- Font Awesome -->
+  <script src="https://kit.fontawesome.com/b7d971fec7.js"></script>
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+
+  <style>
+    body {
+      overflow-x: hidden;
+    }
+
+    .btn-responsive {
+      width: 100%;
+    }
+
+    @media (min-width: 768px) {
+      .btn-responsive {
+        width: auto;
+      }
+    }
+
+    .display-4 {
+      font-size: 2rem;
+    }
+
+    @media (min-width: 768px) {
+      .display-4 {
+        font-size: 3rem;
+      }
+    }
+  </style>
+</head>
+
+<body onload="carregaListaDespesas()">
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
+    <div class="container">
+
+      <a class="navbar-brand" href="#">
+        <img src="logo.png" width="50" height="35" alt="Orçamento pessoal">
+      </a>
+
+      <button class="navbar-toggler" type="button"
+        data-toggle="collapse"
+        data-target="#navbarSupportedContent">
+
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse"
+        id="navbarSupportedContent">
+
+        <ul class="navbar-nav mr-auto">
+
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">
+              Cadastro
+            </a>
+          </li>
+
+          <li class="nav-item active">
+            <a class="nav-link" href="consulta.html">
+              Consulta
+            </a>
+          </li>
+
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+
+    <div class="row mb-4">
+      <div class="col">
+        <h1 class="display-4 text-center text-md-left">
+          Consulta de despesas
+        </h1>
+      </div>
+    </div>
+
+    <div class="row">
+
+      <div class="col-md-2 mb-3">
+        <select class="form-control" id="ano">
+          <option value="">Ano</option>
+          <option value="2025">2025</option>
+        </select>
+      </div>
+
+      <div class="col-md-2 mb-3">
+        <select class="form-control" id="mes">
+          <option value="">Mês</option>
+          <option value="1">Janeiro</option>
+          <option value="2">Fevereiro</option>
+          <option value="3">Março</option>
+          <option value="4">Abril</option>
+          <option value="5">Maio</option>
+          <option value="6">Junho</option>
+          <option value="7">Julho</option>
+          <option value="8">Agosto</option>
+          <option value="9">Setembro</option>
+          <option value="10">Outubro</option>
+          <option value="11">Novembro</option>
+          <option value="12">Dezembro</option>
+        </select>
+      </div>
+
+      <div class="col-md-2 mb-3">
+        <input type="text"
+          class="form-control"
+          placeholder="Dia"
+          id="dia" />
+      </div>
+
+      <div class="col-md-6 mb-3">
+        <select class="form-control" id="tipo">
+          <option value="">Tipo</option>
+          <option value="1">Alimentação</option>
+          <option value="2">Educação</option>
+          <option value="3">Lazer</option>
+          <option value="4">Saúde</option>
+          <option value="5">Transporte</option>
+        </select>
+      </div>
+
+    </div>
+
+    <div class="row mb-4">
+
+      <div class="col-md-6 mb-3">
+        <input type="text"
+          class="form-control"
+          placeholder="Descrição"
+          id="descricao" />
+      </div>
+
+      <div class="col-md-2 mb-3">
+        <input type="text"
+          class="form-control"
+          placeholder="Valor"
+          id="valor" />
+      </div>
+
+      <div class="col-md-4 mb-3 d-flex align-items-end">
+        <button type="button"
+          class="btn btn-primary btn-responsive"
+          onclick="pesquisarDespesa()">
+
+          <i class="fa-solid fa-magnifying-glass"></i>
+          Pesquisar Despesa
+        </button>
+      </div>
+
+    </div>
+
+    <div class="table-responsive">
+
+      <table class="table table-striped">
+
+        <thead>
+          <tr>
+            <th>Data</th>
+            <th>Tipo</th>
+            <th>Descrição</th>
+            <th>Valor</th>
+            <th></th>
+          </tr>
+        </thead>
+
+        <tbody id="listaDespesas"></tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</body>
+</html>
